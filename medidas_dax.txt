@@ -1,0 +1,35 @@
+-- ============================================================
+-- Medidas DAX — Dashboard Atlas Cargo Brasil (Power BI)
+-- Tabela esperada: embarques
+-- ============================================================
+
+Total Embarques =
+COUNTROWS ( embarques )
+
+Exportações =
+CALCULATE ( [Total Embarques], embarques[fluxo] = "EXP" )
+
+Importações =
+CALCULATE ( [Total Embarques], embarques[fluxo] = "IMP" )
+
+Peso Total (t) =
+DIVIDE ( SUM ( embarques[peso_kg] ), 1000 )
+
+Receita de Fretes =
+SUM ( embarques[frete_brl] )
+
+Em Trânsito ou Desembaraço =
+CALCULATE (
+    [Total Embarques],
+    embarques[status] IN { "Em trânsito", "Em desembaraço" }
+)
+
+Ticket Médio por Embarque =
+DIVIDE ( [Receita de Fretes], [Total Embarques] )
+
+-- Participação de cada modal no total de embarques
+Participação Modal % =
+DIVIDE (
+    [Total Embarques],
+    CALCULATE ( [Total Embarques], ALL ( embarques[modal] ) )
+)
