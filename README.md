@@ -1,42 +1,39 @@
-# Dashboard Atlas Cargo Brasil — Agente de Cargas Internacional (modelo)
+# Atlas Cargo Brasil Dashboard — International Freight Forwarder (template)
 
-Painel operacional de comércio exterior de um agente de cargas fictício
-(**Atlas Cargo Brasil**), com bases em GRU, VCP e no Porto de Santos:
-exportações por país de destino, importações para o Brasil, modal aéreo × marítimo,
-documento de transporte (AWB/BL), companhia, voo/navio, ETD/ETA e status de cada
-processo. Período dos dados: **julho a dezembro de 2026**. **Empresa, clientes,
-documentos e valores são fictícios** (modelo demonstrativo de portfólio).
+Foreign trade operations dashboard for a fictional freight forwarder
+(**Atlas Cargo Brasil**), with bases at GRU, VCP and the Port of Santos:
+exports by destination country, imports to Brazil, air × sea modal,
+transport document (AWB/BL), carrier, flight/vessel, ETD/ETA and the status of each
+shipment. Data period: **July to December 2026**. **The company, clients,
+documents and values are fictional** (portfolio demonstration template).
 
-## Arquivos deste pacote
-| Arquivo | O que é |
+## Files in this package
+| File | What it is |
 |---|---|
-| `base.xlsx` | Base de dados em Excel (tabela de embarques) |
-| `consultas.sql` | Criação da tabela + consultas SQL dos KPIs, comentadas |
-| `pipeline.py` | Script Python (pandas) que lê a base e calcula os indicadores |
-| `medidas_dax.txt` | Medidas DAX equivalentes, prontas para colar no Power BI |
-| `README.md` | Este arquivo |
+| `base.xlsx` | Excel database (shipments table) |
+| `consultas.sql` | Table creation + commented SQL queries for the KPIs |
+| `pipeline.py` | Python script (pandas) that reads the database and calculates the indicators |
+| `medidas_dax.txt` | Equivalent DAX measures, ready to paste into Power BI |
+| `README.md` | This file |
 
-## Tabela da base
-- **embarques** — um registro por processo: mês, fluxo (EXP/IMP), modal, país,
-  rota, tipo e número do documento (AWB/BL), companhia, voo ou navio, ETD, ETA,
-  peso (kg), volume (m³), cliente, status e frete em R$.
+## Database table
+- **embarques** — one record per shipment: month, flow (EXP/IMP), modal, country,
+  route, document type and number (AWB/BL), carrier, flight or vessel, ETD, ETA,
+  weight (kg), volume (m³), client, status and freight in R$.
 
-## Como rodar o Python
+## How to run the Python script
 ```bash
 pip install pandas openpyxl
 python pipeline.py
 ```
 
-## Como montar o .pbix no Power BI Desktop
-1. **Obter dados → Excel** → `base.xlsx` (aba `embarques`).
-2. Crie as medidas de `medidas_dax.txt` (Modelagem → Nova medida).
-3. Visuais: cartões (embarques, EXP, IMP, toneladas, receita), colunas agrupadas
-   (embarques por mês × fluxo), rosca (modal), barras (países) e tabela de
-   processos com AWB/BL, voo, ETD/ETA e status — com segmentadores de período,
-   fluxo, modal e status.
-4. Salve como `atlas-cargo.pbix`.
+## How to build the .pbix in Power BI Desktop
+1. **Get data → Excel** → `base.xlsx` (`embarques` sheet).
+2. Create the measures from `medidas_dax.txt` (Modeling → New measure).
+3. Visuals: cards (shipments, EXP, IMP, tonnage, revenue), grouped columns
+   (shipments per month × flow), donut (modal), bars (countries) and a table of
+   shipments with AWB/BL, flight, ETD/ETA and status — with period, flow and modal slicers.
+4. Save as `atlas-cargo-brasil.pbix`.
 
-## Frase de portfólio sugerida
-> "Dashboard de agente de cargas internacional (modelo demonstrativo): exportação e
-> importação aérea e marítima em uma única visão, com AWB/BL, voo e status por
-> processo — base em Excel, consultas SQL, script Python (pandas) e Power BI (DAX)."
+## Suggested portfolio line
+> "International freight forwarder dashboard (demonstration template): export and import shipments by country and modal, with transport documents, carriers, flights/vessels, ETD/ETA and status — Excel database, SQL queries, Python script (pandas) and Power BI-style visualisation with DAX measures."
